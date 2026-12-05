@@ -61,7 +61,7 @@
   "homepage": "https://github.com/Skillnter/wthek-typebox-transformer#readme",
   "dependencies": {
     "http-error-kit": "^1.5.0",
-    "http-response-status-code": "^1.9.0"
+    "http-response-status-code": "^1.11.0"
   },
   "peerDependencies": {
     "@sinclair/typebox": "^0.32.0 || ^0.33.0 || ^0.34.0"
@@ -80,7 +80,9 @@
     "typescript": "^5.7.3"
   },
   "publishConfig": {
-    "@skillnter:registry": "https://npm.pkg.github.com/"
+    "@skillnter:registry": "https://npm.pkg.github.com/",
+    "access": "public",
+    "provenance": true
   },
   "files": [
     "dist/index.js",

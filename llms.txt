@@ -3,11 +3,11 @@
 > Framework-agnostic TypeBox error transformer for `http-error-kit`.
 
 ## Overview
-`@wthek/typebox-transformer` transforms TypeBox validation errors into structured `KitHttpError` objects (defaulting to 400 Bad Request) with complete issue details attached under `issues`. Supports all TypeBox error formats: `TypeBoxError` instances (like `AssertError`), `ValueError[]` arrays, single `ValueError` objects, `Value.Errors()` iterators, and object wrappers with `{ errors: ValueError[] }`. Works seamlessly across Express, Fastify, Hono, Koa, NestJS, and Restify applications.
+`@wthek/typebox-transformer` transforms TypeBox validation errors into structured `KitHttpError` objects (defaulting to 400 Bad Request) with safe issue details under `details.issues`: only `path` (JSON Pointer), `message` and `type` per issue, never the rejected value or the schema. Supports TypeBox 0.32–0.34 (`@sinclair/typebox`) and 1.x (`typebox`), from ES modules and CommonJS, and every error format: `AssertError` / `ParseError` (every issue), `Value.Errors()` arrays and iterators, a compiled checker's `.Errors()`, single issues, and `{ errors: [...] }` wrappers. Other TypeBox errors (not validation failures) are not converted. Works seamlessly across Express, Fastify, Hono, Koa, NestJS, and Restify applications.
 
 ## Installation
 ```bash
-npm install @wthek/typebox-transformer @sinclair/typebox http-error-kit http-response-status-code
+npm install @wthek/typebox-transformer http-error-kit typebox   # or @sinclair/typebox 0.32-0.34
 ```
 
 ## Quick Start
@@ -64,4 +64,10 @@ Transforms a TypeBox validation error into a `KitHttpError` and throws it. If th
 1. Wrap `Value.Assert()` calls in `try ... catch` and pass caught errors to `KitTypeBoxTransformer(err)`.
 2. When collecting errors with `Value.Errors()`, spread into an array and convert with `fromTypeBoxError([...errors])`.
 3. Non-TypeBox errors passed to `KitTypeBoxTransformer(err)` are rethrown unchanged, preventing swallowed runtime errors.
+4. `details.issues` never contains the rejected value or the schema; log the original TypeBox error if you need them.
 
+## Changes in 2.0
+
+- `details.issues` is sanitised to `path`, `message` and `type` (1.x sent `value` and `schema`).
+- Every issue from `Value.Assert`; TypeBox 1.x supported; TypeBox 0.34 errors from ES modules recognised.
+- Requires `http-error-kit` 2.x; both TypeBox packages are optional peers.

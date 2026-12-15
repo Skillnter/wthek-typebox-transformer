@@ -61,7 +61,7 @@ Transforms a TypeBox validation error into a `KitHttpError` and throws it. If th
 - `statusCode` (`number`, default: `400`): Custom HTTP status code.
 
 ## Safety Rules for AI Agents
-1. Wrap `Value.Assert()` calls in `try ... catch` and pass caught errors to `KitTypeBoxTransformer(err)`.
+1. Wrap `Value.Assert()` calls in `try ... catch` and pass caught errors to `KitTypeBoxTransformer(err)`. `@sinclair/typebox` before 0.33.4 has no `Value.Assert`: check with `Value.Check` and pass `[...Value.Errors(schema, data)]` to `fromTypeBoxError`.
 2. When collecting errors with `Value.Errors()`, spread into an array and convert with `fromTypeBoxError([...errors])`.
 3. Non-TypeBox errors passed to `KitTypeBoxTransformer(err)` are rethrown unchanged, preventing swallowed runtime errors.
 4. `details.issues` never contains the rejected value or the schema; log the original TypeBox error if you need them.

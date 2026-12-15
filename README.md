@@ -77,6 +77,8 @@ try {
 }
 ```
 
+> **`@sinclair/typebox` 0.32 to 0.33.3:** `Value.Assert` and `Value.Parse` were added in 0.33.4. On earlier versions, check the data with `Value.Check` and pass `[...Value.Errors(UserSchema, data)]` (or a compiled checker's `.Errors(data)`) to the transformer, as in the next section.
+
 ### 2. `fromTypeBoxError` (Non-throwing)
 
 Converts a TypeBox validation error into a `KitHttpError` instance or returns `null` if the error is not a recognized TypeBox error.
